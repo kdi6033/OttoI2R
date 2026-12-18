@@ -17,7 +17,7 @@ void ottoInit();
 void ottoInit(int ylPulseCenter, int yrPulseCenter);
 
 // 보정된 각도로 엉덩이 서보를 움직인다.
-// ⚠ 안전 범위: YR(오른쪽) 0~135, YL(왼쪽) 55~180. 벗어나면 서보가 물리적으로 무리가 가 망가질 수 있어
+// ⚠ 안전 범위: YR(오른쪽) 0~145, YL(왼쪽) 45~180. 벗어나면 서보가 물리적으로 무리가 가 망가질 수 있어
 //   가장 가까운 한계로 자동 보정한다. (라이브러리의 모든 엉덩이 동작에 적용된다)
 void writeYL(int angle);
 void writeYR(int angle);
@@ -137,7 +137,7 @@ void rollingLeft();
 // 서보 연결(attach)은 처음 호출할 때 라이브러리가 알아서 한다.
 void ottoRollFeet(int rr, int rl);
 
-// 오른쪽 엉덩이(yr)와 왼쪽 엉덩이(yl)를 각도로 움직인다. 90이 가운데다. yr 0~135, yl 55~180 밖은 자동 보정한다.
+// 오른쪽 엉덩이(yr)와 왼쪽 엉덩이(yl)를 각도로 움직인다. 90이 가운데다. yr 0~145, yl 45~180 밖은 자동 보정한다.
 // 처음 호출할 때 라이브러리가 서보를 자동으로 붙이고 가운데(90도)로 맞춘다. 발은 움직이지 않는다.
 void moveHip(int yr, int yl);
 
@@ -156,12 +156,12 @@ void dance();
 // 한 발로 설 때 엉덩이 각도 4개를 바꾸고 NVS 에 자동 저장한다. (저장된 값과 같으면 쓰지 않는다)
 //   rYr, rYl : 왼발로 서기(오른발 듦)일 때 오른쪽 / 왼쪽 엉덩이  (90보다 큰 값)
 //   lYr, lYl : 오른발로 서기(왼발 듦)일 때 오른쪽 / 왼쪽 엉덩이  (90보다 작은 값)
-// 안전 범위(yr 0~135, yl 55~180) 안으로 맞춘다. 한 번 저장하면 다음 부팅 때 ottoInit() 이 불러오므로 setup() 에서 다시 부르지 않아도 된다.
+// 안전 범위(yr 0~145, yl 45~180) 안으로 맞춘다. 한 번 저장하면 다음 부팅 때 ottoInit() 이 불러오므로 setup() 에서 다시 부르지 않아도 된다.
 // 기본값은 129, 129, 51, 55.
 void setDanceTilts(int rYr, int rYl, int lYr, int lYl);
 
 // ── 댄스 각도 4개를 따로 다루는 함수들 (웹의 [로봇 맞추기]가 쓴다) ──
-// 값만 바꾼다. NVS 에는 쓰지 않는다. 안전 범위(yr 0~135, yl 55~180)로 맞춘다.
+// 값만 바꾼다. NVS 에는 쓰지 않는다. 안전 범위(yr 0~145, yl 45~180)로 맞춘다.
 void applyDanceTilts(int rYr, int rYl, int lYr, int lYl);
 // 지금 적용 중인 댄스 각도를 읽는다. (저장된 값이 있으면 그 값, 없으면 기본값)
 void getDanceTilts(int &rYr, int &rYl, int &lYr, int &lYl);

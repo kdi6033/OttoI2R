@@ -78,9 +78,9 @@ static bool s_hipsAtEnds = false;
 
 // 엉덩이 서보의 안전 각도 범위. 이 범위를 벗어나면 서보에 물리적으로 무리가 가서 망가질 수 있다.
 // 엉덩이를 움직이는 모든 동작이 writeYR/writeYL 을 거치므로 여기서 한 번에 막는다.
-//   YR(오른쪽) 0~135, YL(왼쪽) 55~180. 벗어난 값은 가장 가까운 한계로 자동 보정한다.
-static const int YR_ANGLE_MIN = 0,  YR_ANGLE_MAX = 135;
-static const int YL_ANGLE_MIN = 55, YL_ANGLE_MAX = 180;
+//   YR(오른쪽) 0~145, YL(왼쪽) 45~180. 벗어난 값은 가장 가까운 한계로 자동 보정한다.
+static const int YR_ANGLE_MIN = 0,  YR_ANGLE_MAX = 145;
+static const int YL_ANGLE_MIN = 45, YL_ANGLE_MAX = 180;
 
 void writeYL(int angle) {
   angle = constrain(angle, YL_ANGLE_MIN, YL_ANGLE_MAX);
